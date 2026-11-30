@@ -13,169 +13,160 @@ import org.openqa.selenium.interactions.Actions;
 
 public class TestSearch {
 
-	@Test
-	public void testVisitUs() {
-		System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
-		
-		WebDriver driver = new ChromeDriver();
-		driver.manage().window().maximize();
-		driver.get("https://tamut.edu");
-		
-		Actions actions = new Actions(driver);
-		actions.moveToElement(driver.findElement(By.linkText("About"))).perform();
-		driver.findElement(By.linkText("Visit Us")).click();
-		
-		assertTrue(driver.findElement(By.linkText("Upcoming Events")).isDisplayed());
-		
-		assertTrue(driver.findElement(By.linkText("Schedule a Campus Tour")).isDisplayed());
-		
-		assertTrue(driver.findElement(By.linkText("Virtual Tour")).isDisplayed());
-		
-		assertTrue(driver.getTitle().contains("Visit Us"));
-		
-		driver.close();
-		driver.quit();
-	}
+
+@Test
+public void testVisitUs() {
+    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
+
+    WebDriver driver = new ChromeDriver();
+    driver.manage().window().maximize();
+    driver.get("https://tamut.edu");
+
+    HomePage homePage = new HomePage(driver);
+    homePage.visitUs();
+
+    VisitUsPage visitUsPage = new VisitUsPage(driver);
+
+    assertTrue(visitUsPage.upcomingEvents());
+    assertTrue(visitUsPage.campusTour());
+    assertTrue(visitUsPage.virtualTour());
+    assertTrue(visitUsPage.getTitle().contains("Visit Us"));
+
+    driver.close();
+    driver.quit();
+}
+
 	
-	@Test
-	public void testSearchCS() {
-	    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
 
-	    WebDriver driver = new ChromeDriver();
-	    driver.manage().window().maximize();
-	    driver.get("https://tamut.edu");
+@Test
+public void testSearchCS() {
+    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
 
-	    WebElement searchBox = driver.findElement(By.id("searchBox"));
-	    searchBox.sendKeys("Computer Science" + Keys.ENTER);
+    WebDriver driver = new ChromeDriver();
+    driver.manage().window().maximize();
+    driver.get("https://tamut.edu");
 
-	    WebElement csHyberLink = driver.findElement(By.xpath("//a[contains(@href, 'computer-science')]"));
+    HomePage homePage = new HomePage(driver);
+    homePage.search("Computer Science");
 
-	    assertTrue(csHyberLink.isDisplayed());
+    SearchResultsPage searchPage = new SearchResultsPage(driver);
 
-	    csHyberLink.click();
+    assertTrue(searchPage.computerScienceDisplayed());
+    searchPage.clickComputerScience();
 
-	    assertTrue(driver.findElement(By.linkText("Accreditation")).isDisplayed());
+    ComputerSciencePage csPage = new ComputerSciencePage(driver);
 
-	    assertTrue(driver.findElement(By.linkText("Faculty")).isDisplayed());
+    assertTrue(csPage.accreditation());
+    assertTrue(csPage.faculty());
+    assertTrue(csPage.applyToday());
+    assertTrue(csPage.visitUsDisplayed());
 
-	    assertTrue(driver.findElement(By.linkText("Apply to A&M Texarkana Today")).isDisplayed());
+    csPage.clickVisitUs();
 
-	    assertTrue(driver.findElement(By.linkText("Visit Us")).isDisplayed());
+    VisitUsPage visitUsPage = new VisitUsPage(driver);
 
-	    driver.findElement(By.linkText("Visit Us")).click();
+    assertTrue(visitUsPage.upcomingEvents());
+    assertTrue(visitUsPage.campusTour());
+    assertTrue(visitUsPage.virtualTour());
+    assertTrue(visitUsPage.getTitle().contains("Visit Us"));
 
-	    assertTrue(driver.findElement(By.linkText("Upcoming Events")).isDisplayed());
+    driver.close();
+    driver.quit();
+}
 
-	    assertTrue(driver.findElement(By.linkText("Schedule a Campus Tour")).isDisplayed());
-
-	    assertTrue(driver.findElement(By.linkText("Virtual Tour")).isDisplayed());
-
-	    assertTrue(driver.getTitle().contains("Visit Us"));
-
-	    driver.close();
-	    driver.quit();
-	}
 	
-	@Test
-	public void testComputerScienceDepartment() {
-	    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
+@Test
+public void testComputerScienceDepartment() {
+    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
 
-	    WebDriver driver = new ChromeDriver();
-	    driver.manage().window().maximize();
-	    driver.get("https://tamut.edu");
+    WebDriver driver = new ChromeDriver();
+    driver.manage().window().maximize();
+    driver.get("https://tamut.edu");
 
-	    driver.findElement(By.linkText("Academics")).click();
+    HomePage homePage = new HomePage(driver);
+    homePage.clickAcademics();
 
-	    assertTrue(driver.findElement(By.linkText("Undergraduate Programs")).isDisplayed());
+    AcademicsPage academicsPage = new AcademicsPage(driver);
 
-	    assertTrue(driver.findElement(By.linkText("Graduate Programs")).isDisplayed());
+    assertTrue(academicsPage.undergraduatePrograms());
+    assertTrue(academicsPage.graduatePrograms());
+    assertTrue(academicsPage.doctorateProgram());
+    assertTrue(academicsPage.onlinePrograms());
 
-	    assertTrue(driver.findElement(By.linkText("Doctorate Program")).isDisplayed());
+    academicsPage.clickComputerScience();
 
-	    assertTrue(driver.findElement(By.linkText("Online Programs")).isDisplayed());
+    ComputerSciencePage csPage = new ComputerSciencePage(driver);
 
-	    WebElement csHyperLink = driver.findElement(By.xpath("//a[contains(@href, 'computer-science') and contains(., 'Learn More')]"));
+    assertTrue(csPage.accreditation());
+    assertTrue(csPage.faculty());
+    assertTrue(csPage.applyToday());
+    assertTrue(csPage.visitUsDisplayed());
 
-	    Actions actions = new Actions(driver);
-	    actions.moveToElement(csHyperLink).perform();
-	    csHyperLink.click();
+    csPage.clickVisitUs();
 
-	    assertTrue(driver.findElement(By.linkText("Accreditation")).isDisplayed());
+    VisitUsPage visitUsPage = new VisitUsPage(driver);
 
-	    assertTrue(driver.findElement(By.linkText("Faculty")).isDisplayed());
+    assertTrue(visitUsPage.upcomingEvents());
+    assertTrue(visitUsPage.campusTour());
+    assertTrue(visitUsPage.virtualTour());
+    assertTrue(visitUsPage.getTitle().contains("Visit Us"));
 
-	    assertTrue(driver.findElement(By.linkText("Apply to A&M Texarkana Today")).isDisplayed());
-
-	    assertTrue(driver.findElement(By.linkText("Visit Us")).isDisplayed());
-
-	    driver.findElement(By.linkText("Visit Us")).click();
-
-	    assertTrue(driver.findElement(By.linkText("Upcoming Events")).isDisplayed());
-
-	    assertTrue(driver.findElement(By.linkText("Schedule a Campus Tour")).isDisplayed());
-
-	    assertTrue(driver.findElement(By.linkText("Virtual Tour")).isDisplayed());
-
-	    assertTrue(driver.getTitle().contains("Visit Us"));
-
-	    driver.close();
-	    driver.quit();
-	}
+    driver.close();
+    driver.quit();
+}
 	
-	@Test
-	public void testSearchWomen() {
-	    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
+@Test
+public void testSearchWomen() {
+    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
 
-	    WebDriver driver = new ChromeDriver();
-	    driver.manage().window().maximize();
-	    driver.get("https://tamut.edu");
+    WebDriver driver = new ChromeDriver();
+    driver.manage().window().maximize();
+    driver.get("https://tamut.edu");
 
-	    WebElement searchBox = driver.findElement(By.id("searchBox"));
-	    searchBox.sendKeys("Women" + Keys.ENTER);
+    HomePage homePage = new HomePage(driver);
+    homePage.search("Women");
 
-	    WebElement womenHyperLink = driver.findElement(By.linkText("Women for A&M Texarkana"));
+    SearchResultsPage searchPage = new SearchResultsPage(driver);
 
-	    assertTrue(womenHyperLink.isDisplayed());
+    assertTrue(searchPage.womenDisplayed());
+    searchPage.clickWomen();
 
-	    womenHyperLink.click();
+    WomenPage womenPage = new WomenPage(driver);
 
-	    assertTrue(driver.findElement(By.linkText("Make a Scholarship Donation")).isDisplayed());
+    assertTrue(womenPage.scholarshipDonation());
+    assertTrue(womenPage.joinWomen());
+    assertTrue(womenPage.getTitle().contains("Women for A&M Texarkana"));
 
-	    assertTrue(driver.findElement(By.linkText("Join Women for A&M Texarkana")).isDisplayed());
-
-	    assertTrue(driver.getTitle().contains("Women for A&M Texarkana"));
-
-	    driver.close();
-	    driver.quit();
-	}
+    driver.close();
+    driver.quit();
+}
 	
-	@Test
-	public void testAlumniWomen() {
-	    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
+@Test
+public void testAlumniWomen() {
+    System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");
 
-	    WebDriver driver = new ChromeDriver();
-	    driver.manage().window().maximize();
-	    driver.get("https://tamut.edu");
+    WebDriver driver = new ChromeDriver();
+    driver.manage().window().maximize();
+    driver.get("https://tamut.edu");
 
-	    driver.findElement(By.linkText("Alumni & Friends")).click();
+    HomePage homePage = new HomePage(driver);
+    homePage.clickAlumni();
 
-	    assertTrue(driver.findElement(By.linkText("Order Alumni Brick")).isDisplayed());
+    AlumniPage alumniPage = new AlumniPage(driver);
 
-	    //assertTrue(driver.findElement(By.linkText("Join the Alumni Association")).isDisplayed());
+    assertTrue(alumniPage.orderAlumniBrick());
+    assertTrue(alumniPage.updateAlumniInformation());
+    assertTrue(alumniPage.womenDisplayed());
 
-	    assertTrue(driver.findElement(By.linkText("Update Alumni Information")).isDisplayed());
+    alumniPage.clickWomen();
 
-	    assertTrue(driver.findElement(By.linkText("Women for A&M-Texarkana")).isDisplayed());
+    WomenPage womenPage = new WomenPage(driver);
 
-	    driver.findElement(By.linkText("Women for A&M-Texarkana")).click();
+    assertTrue(womenPage.scholarshipDonation());
+    assertTrue(womenPage.joinWomen());
+    assertTrue(womenPage.getTitle().contains("Women for A&M Texarkana"));
 
-	    assertTrue(driver.findElement(By.linkText("Make a Scholarship Donation")).isDisplayed());
-
-	    assertTrue(driver.findElement(By.linkText("Join Women for A&M Texarkana")).isDisplayed());
-
-	    assertTrue(driver.getTitle().contains("Women for A&M Texarkana"));
-
-	    driver.close();
-	    driver.quit();
-	}
+    driver.close();
+    driver.quit();
+}
 }

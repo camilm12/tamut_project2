@@ -2,32 +2,40 @@
 <testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-11-29T20:48:02 CST" name="Default suite" finished-at="2026-11-29T20:48:33 CST" duration-ms="31084">
+  <suite started-at="2026-11-29T21:35:58 CST" name="TAMUT Test Suite" finished-at="2026-11-29T21:36:28 CST" duration-ms="29110">
     <groups>
     </groups>
-    <test started-at="2026-11-29T20:48:02 CST" name="Default test" finished-at="2026-11-29T20:48:33 CST" duration-ms="31084">
+    <test started-at="2026-11-29T21:35:58 CST" name="Visit Us" finished-at="2026-11-29T21:36:03 CST" duration-ms="4759">
       <class name="Project.tamut_project2.TestSearch">
-        <test-method signature="testAlumniWomen()[pri:0, instance:Project.tamut_project2.TestSearch@42a48628]" started-at="2026-11-29T20:48:02 CST" name="testAlumniWomen" finished-at="2026-11-29T20:48:09 CST" duration-ms="6629" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testAlumniWomen -->
-        <test-method signature="testComputerScienceDepartment()[pri:0, instance:Project.tamut_project2.TestSearch@42a48628]" started-at="2026-11-29T20:48:09 CST" name="testComputerScienceDepartment" finished-at="2026-11-29T20:48:17 CST" duration-ms="7776" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testComputerScienceDepartment -->
-        <test-method signature="testSearchCS()[pri:0, instance:Project.tamut_project2.TestSearch@42a48628]" started-at="2026-11-29T20:48:17 CST" name="testSearchCS" finished-at="2026-11-29T20:48:22 CST" duration-ms="5518" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSearchCS -->
-        <test-method signature="testSearchWomen()[pri:0, instance:Project.tamut_project2.TestSearch@42a48628]" started-at="2026-11-29T20:48:22 CST" name="testSearchWomen" finished-at="2026-11-29T20:48:28 CST" duration-ms="5700" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- testSearchWomen -->
-        <test-method signature="testVisitUs()[pri:0, instance:Project.tamut_project2.TestSearch@42a48628]" started-at="2026-11-29T20:48:28 CST" name="testVisitUs" finished-at="2026-11-29T20:48:33 CST" duration-ms="5393" status="PASS">
+        <test-method signature="testVisitUs()[pri:0, instance:Project.tamut_project2.TestSearch@74f0ea28]" started-at="2026-11-29T21:35:58 CST" name="testVisitUs" finished-at="2026-11-29T21:36:03 CST" duration-ms="4691" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testVisitUs -->
       </class> <!-- Project.tamut_project2.TestSearch -->
-    </test> <!-- Default test -->
-  </suite> <!-- Default suite -->
+    </test> <!-- Visit Us -->
+    <test started-at="2026-11-29T21:36:03 CST" name="Computer Science" finished-at="2026-11-29T21:36:14 CST" duration-ms="10836">
+      <class name="Project.tamut_project2.TestSearch">
+        <test-method signature="testSearchCS()[pri:0, instance:Project.tamut_project2.TestSearch@1165b38]" started-at="2026-11-29T21:36:03 CST" name="testSearchCS" finished-at="2026-11-29T21:36:09 CST" duration-ms="5429" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSearchCS -->
+        <test-method signature="testComputerScienceDepartment()[pri:0, instance:Project.tamut_project2.TestSearch@1165b38]" started-at="2026-11-29T21:36:09 CST" name="testComputerScienceDepartment" finished-at="2026-11-29T21:36:14 CST" duration-ms="5397" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testComputerScienceDepartment -->
+      </class> <!-- Project.tamut_project2.TestSearch -->
+    </test> <!-- Computer Science -->
+    <test started-at="2026-11-29T21:36:14 CST" name="Women TAMUT" finished-at="2026-11-29T21:36:28 CST" duration-ms="13439">
+      <class name="Project.tamut_project2.TestSearch">
+        <test-method signature="testSearchWomen()[pri:0, instance:Project.tamut_project2.TestSearch@139982de]" started-at="2026-11-29T21:36:14 CST" name="testSearchWomen" finished-at="2026-11-29T21:36:24 CST" duration-ms="9441" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSearchWomen -->
+        <test-method signature="testAlumniWomen()[pri:0, instance:Project.tamut_project2.TestSearch@139982de]" started-at="2026-11-29T21:36:24 CST" name="testAlumniWomen" finished-at="2026-11-29T21:36:28 CST" duration-ms="3994" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testAlumniWomen -->
+      </class> <!-- Project.tamut_project2.TestSearch -->
+    </test> <!-- Women TAMUT -->
+  </suite> <!-- TAMUT Test Suite -->
 </testng-results>
